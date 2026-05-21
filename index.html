@@ -405,7 +405,8 @@
                 }
 
                 let gastoOtorgamiento = montoCredito * config.gastos;
-                let entrega = valorVehiculo - (montoCredito - gastoOtorgamiento);
+                // Se resta el crédito neto (monto - gastos) al valor total y se suman los $40.000 fijos de prenda
+                let entrega = valorVehiculo - (montoCredito - gastoOtorgamiento) + 40000;
                 let cuota = (montoCredito / 1000) * config.coef;
 
                 document.getElementById("resEntrega").innerText = `$${entrega.toLocaleString('es-AR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
